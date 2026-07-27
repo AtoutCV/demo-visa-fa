@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visa visiteur · FA Immigration Inc.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0794A6;
+  --teal-dark:#067687;
+  --teal-deep:#0B5560;
+  --teal-pale:#EAF5F7;
+  --ink:#3B3B3B;
+  --text:#2E3A3D;
+  --muted:#6B7C80;
+  --line:#E3EDEF;
+  --bg:#FFFFFF;
+  --panel:#F6FAFB;
+  --amber:#8A6410;
+  --amber-bg:#FCF6E6;
+  --amber-line:#EFDFAE;
+  --shadow:0 1px 3px rgba(11,85,96,.07),0 8px 24px rgba(11,85,96,.06);
+  --font:'Open Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15.5px;line-height:1.6}
+button{font-family:var(--font)}
+.shell{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative}
+@media(min-width:600px){
+  body{background:#EDF4F5}
+  .shell{box-shadow:0 0 60px rgba(11,85,96,.14)}
+}
+.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
+.ic-sm{width:16px;height:16px}
+
+/* ---------- Bandeau annonce (comme le site) ---------- */
+.notice{background:var(--teal);color:#fff;font-size:12.5px;font-weight:600;text-align:center;padding:9px 16px;letter-spacing:.2px}
+
+/* ---------- En-tete blanc avec monogramme FA ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:12px}
+.fa-logo{width:44px;height:38px;flex:none}
+.wordmark{line-height:1.15}
+.wm-1{font-weight:800;font-size:14px;color:var(--ink);letter-spacing:.4px}
+.wm-rule{height:2px;background:var(--teal);width:100%;margin:2px 0 3px;border-radius:2px}
+.wm-2{font-weight:800;font-size:12.5px;letter-spacing:.4px}
+.wm-2 .t{color:var(--teal)}
+.wm-2 .k{color:var(--ink)}
+.wm-3{font-size:10.5px;color:var(--muted);letter-spacing:.6px}
+.top-step{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-pale);border-radius:99px;padding:5px 12px;white-space:nowrap}
+
+/* ---------- Ecrans ---------- */
+.screen{display:none;animation:fade .3s ease}
+.screen.active{display:block}
+.inner{padding:22px 20px 60px}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}}
+h1{font-weight:800;font-size:26px;line-height:1.25;color:var(--ink)}
+h2{font-weight:800;font-size:19px;color:var(--ink)}
+h3{font-weight:700;font-size:15.5px;color:var(--ink)}
+.muted{color:var(--muted)}
+.section-label{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--teal)}
+
+/* ---------- Boutons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15.5px;border:none;border-radius:8px;padding:15px 20px;cursor:pointer;width:100%;transition:background .15s,transform .08s;text-decoration:none}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-outline{background:#fff;color:var(--teal-deep);border:1.5px solid var(--line)}
+.btn-outline:hover{border-color:var(--teal)}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,summary:focus-visible{outline:3px solid rgba(7,148,166,.45);outline-offset:2px}
+
+/* ---------- Accueil : degrade turquoise du site ---------- */
+.hero{background:linear-gradient(100deg,#7EC6CF 0%,#B9DFE4 38%,#EDF7F8 70%,#FFFFFF 100%);padding:34px 20px 30px}
+.hero h1{max-width:22ch}
+.hero .sub{margin-top:10px;font-size:17px;font-weight:600;color:var(--teal-deep);max-width:30ch}
+.hero .desc{margin-top:12px;font-size:14.5px;color:#41565B;max-width:36ch}
+.points{padding:20px 20px 4px;display:grid;gap:12px}
+.point{display:flex;gap:13px;align-items:flex-start}
+.point .pk{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.point b{display:block;font-size:14.5px;color:var(--ink)}
+.point span{font-size:13px;color:var(--muted)}
+.start-zone{padding:18px 20px 10px}
+.price-line{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;border-top:1px solid var(--line);padding-top:16px}
+.price-line .amount{font-weight:800;font-size:23px;color:var(--ink)}
+.price-line .amount small{font-size:13px;font-weight:600;color:var(--muted)}
+.price-line .pay{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+.legal-note{margin-top:13px;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- Questionnaire ---------- */
+.qbar{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.qbar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .3s ease}
+.qmeta{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:20px}
+.qtitle{font-weight:800;font-size:20px;line-height:1.35;color:var(--ink);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:15px 16px;font-size:15px;font-weight:600;text-align:left;cursor:pointer;transition:border-color .12s,background .12s;color:var(--text);box-shadow:0 1px 2px rgba(11,85,96,.04)}
+.opt:hover{border-color:#A9CFD6}
+.opt .ring{width:22px;height:22px;border-radius:50%;border:2px solid #BFD8DC;flex:none;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.opt.sel{border-color:var(--teal);background:var(--teal-pale)}
+.opt.sel .ring{border-color:var(--teal);background:var(--teal)}
+.opt.sel .ring::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+select.opt{appearance:none;width:100%;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%230794A6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.whybox{margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.whybox summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:700;font-size:13.5px;color:var(--teal-dark);display:flex;align-items:center;gap:9px}
+.whybox summary::-webkit-details-marker{display:none}
+.whybox[open] summary{border-bottom:1px solid var(--line)}
+.whybox p{padding:12px 16px;font-size:13.5px;color:var(--muted)}
+.qnav{display:flex;gap:10px;margin-top:22px}
+.qnav .btn-outline{width:auto;padding:15px 18px}
+
+/* ---------- Resultats ---------- */
+.pad-for-bar{padding-bottom:110px}
+.ready-card{background:linear-gradient(100deg,#7EC6CF 0%,#C4E3E7 55%,#EDF7F8 100%);border-radius:12px;padding:20px;margin-bottom:16px}
+.ready-card .rc-top{display:flex;align-items:center;gap:12px}
+.rc-check{width:40px;height:40px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}
+.ready-card h2{font-size:18px}
+.ready-card .rc-sub{font-size:13px;color:#33565C;margin-top:2px}
+.ready-card .btn{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.chip{font-size:12.5px;font-weight:700;color:var(--teal-deep);background:var(--teal-pale);border-radius:99px;padding:6px 12px}
+.edit-link{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:none;border:1.5px dashed #A9CFD6;border-radius:99px;padding:5px 12px;cursor:pointer}
+
+.tabs{position:sticky;top:63px;z-index:30;display:flex;background:#fff;border-bottom:2px solid var(--line);margin:0 -20px 18px;padding:0 12px}
+.tab{flex:1;border:none;background:none;padding:12px 4px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .15s,border-color .15s}
+.tab.on{color:var(--teal);border-bottom-color:var(--teal)}
+.pane{display:none}
+.pane.on{display:block;animation:fade .25s ease}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
+.card+.card{margin-top:14px}
+.group-label{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.doc{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EEF5F6;align-items:flex-start}
+.doc:last-child{border-bottom:none;padding-bottom:2px}
+.doc input{width:21px;height:21px;accent-color:var(--teal);margin-top:1px;flex:none;cursor:pointer}
+.doc label{cursor:pointer;font-size:14.5px;font-weight:600}
+.doc label small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+.progress-note{display:flex;align-items:center;gap:10px;background:var(--teal-pale);border-radius:10px;padding:12px 16px;font-size:13.5px;font-weight:700;color:var(--teal-deep);margin-bottom:14px}
+.progress-note .ic{color:var(--teal)}
+
+.letter-card p.desc{font-size:13.5px;color:var(--muted);margin-top:4px}
+.letter{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:15px;font-size:13px;line-height:1.7;white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif;color:#33413F;max-height:300px;overflow:auto;margin-top:12px}
+.letter b{background:#DCEFF2;color:var(--teal-deep);font-weight:700;border-radius:4px;padding:0 4px;font-family:var(--font);font-size:12px}
+.copy-ok{display:none;align-items:center;gap:7px;color:var(--teal-dark);font-weight:700;font-size:13.5px;margin-top:10px}
+
+.step{border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:10px;overflow:hidden}
+.step summary{list-style:none;cursor:pointer;padding:13px 15px;font-weight:700;font-size:14.5px;display:flex;gap:12px;align-items:center;color:var(--ink)}
+.step summary::-webkit-details-marker{display:none}
+.step .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.step[open] summary{background:var(--panel);border-bottom:1px solid var(--line)}
+.step-body{padding:13px 15px;font-size:14px;color:#41565B}
+.step-body p+p{margin-top:8px}
+.alert{background:var(--amber-bg);border:1px solid var(--amber-line);border-left:4px solid #D9A93C;border-radius:10px;padding:15px;margin-top:12px}
+.alert h3{color:var(--amber);font-size:14.5px;display:flex;gap:9px;align-items:center}
+.alert p{font-size:13.5px;color:#6B5210;margin-top:7px}
+.alert ol{margin:8px 0 0 19px;font-size:13.5px;color:#6B5210}
+.alert li{margin-top:4px}
+
+.linkrow{display:flex;gap:13px;align-items:center;background:#fff;border:1.5px solid var(--teal);border-radius:10px;padding:15px;margin-top:12px;text-decoration:none;color:var(--text)}
+.linkrow.secondary{border-color:var(--line)}
+.linkrow .li-ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center}
+.linkrow.secondary .li-ic{background:var(--teal-pale);color:var(--teal-dark)}
+.linkrow b{display:block;font-size:14.5px;color:var(--ink)}
+.linkrow span{font-size:12.5px;color:var(--muted)}
+.scam{margin-top:14px;background:var(--teal-deep);color:#fff;border-radius:10px;padding:16px}
+.scam h3{color:#9EDAE2;font-size:14.5px;display:flex;gap:9px;align-items:center}
+.scam p{font-size:13.5px;margin-top:7px;color:#D3EAED}
+
+/* ---------- Barre de telechargement fixe ---------- */
+.dlbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:50;display:none}
+.dlbar.visible{display:block}
+.dlbar .btn{box-shadow:0 6px 18px rgba(7,148,166,.32)}
+
+footer{padding:26px 20px 130px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.65;border-top:1px solid var(--line);margin-top:30px}
+footer b{color:var(--ink)}
+
+/* ---------- Impression ---------- */
+.print-only{display:none}
+@media print{
+  body{background:#fff;font-size:12px}
+  .shell{max-width:none;box-shadow:none}
+  .notice,.topbar,.screen,.dlbar,footer{display:none !important}
+  .print-only{display:block;padding:8mm;color:#111}
+  .p-band{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--teal);padding-bottom:10px;margin-bottom:14px}
+  .print-only h1{font-size:20px;color:var(--ink)}
+  .print-only h2{font-size:15px;margin-top:16px;color:var(--teal-deep);border-bottom:1px solid #ddd;padding-bottom:4px}
+  .print-only ul{margin:6px 0 0 16px}
+  .print-only li{margin-top:4px;font-size:11.5px}
+  .p-letter{white-space:pre-wrap;font-family:Georgia,serif;font-size:11px;border:1px solid #ccc;border-radius:6px;padding:10px;margin-top:8px}
+  .p-note{margin-top:12px;font-size:9.5px;color:#666}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="notice">Un outil du cabinet FA Immigration Inc. · Visa visiteur uniquement</div>
+
+<div class="topbar">
+  <svg class="fa-logo" viewBox="0 0 140 110" aria-label="FA Immigration">
+    <path d="M24 102 V46 Q24 16 54 16" fill="none" stroke="#0794A6" stroke-width="17" stroke-linecap="butt"/>
+    <path d="M24 58 H52" stroke="#0794A6" stroke-width="15"/>
+    <path d="M66 102 V44 Q66 16 92 16 Q118 16 118 44 V102" fill="none" stroke="#2B2B2B" stroke-width="17"/>
+    <path d="M66 64 H118" stroke="#2B2B2B" stroke-width="13"/>
+  </svg>
+  <div class="wordmark">
+    <div class="wm-1">FA IMMIGRATION INC.</div>
+    <div class="wm-rule"></div>
+    <div class="wm-2"><span class="t">FARRAH</span> <span class="k">AUGUSTE</span></div>
+    <div class="wm-3">Avocate / Lawyer</div>
+  </div>
+  <div class="top-step" id="topStep" hidden></div>
+</div>
+
+<!-- ============ 1. ACCUEIL ============ -->
+<section class="screen active" id="scr-accueil">
+  <div class="hero">
+    <h1>Préparez votre demande de visa visiteur.</h1>
+    <div class="sub">Un parcours guidé, préparé par une avocate en immigration.</div>
+    <div class="desc">Répondez à 6 questions et obtenez votre liste de documents, vos lettres à compléter et le lien officiel du gouvernement du Canada.</div>
+  </div>
+
+  <div class="points">
+    <div class="point">
+      <div class="pk"><svg class="ic-sm ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div><b>Liste de documents personnalisée</b><span>Adaptée à votre situation : famille, travail, financement</span></div>
+    </div>
+    <div class="point">
+      <div class="pk"><svg class="ic-sm ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div><b>Lettres d'invitation et d'explication</b><span>Modèles prêts à compléter, sans saisir de données personnelles</span></div>
+    </div>
+    <div class="point">
+      <div class="pk"><svg class="ic-sm ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div><b>Dépôt uniquement sur le site officiel</b><span>Le bon lien canada.ca et les frais officiels : zéro arnaque</span></div>
+    </div>
+    <div class="point">
+      <div class="pk"><svg class="ic-sm ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div><b>Tout se télécharge en un seul PDF</b><span>Votre dossier complet, à garder sur votre téléphone</span></div>
+    </div>
+  </div>
+
+  <div class="start-zone">
+    <div class="price-line">
+      <div class="amount">60 $US <small>· une seule fois</small></div>
+      <div class="pay">Carte bancaire<br>Orange Money · Wave · MTN MoMo</div>
+    </div>
+    <button class="btn btn-primary" onclick="go('questions')">
+      Commencer
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="legal-note">Cet outil aide à monter un dossier complet et honnête. Aucune application ni aucun agent ne peut garantir la décision d'IRCC.</p>
+  </div>
+</section>
+
+<!-- ============ 2. QUESTIONNAIRE ============ -->
+<section class="screen" id="scr-questions">
+  <div class="inner">
+    <div class="qbar"><i id="qbarFill" style="width:0"></i></div>
+    <div class="qmeta"><span id="qCount"></span><span>Visa visiteur</span></div>
+    <div id="qContainer"></div>
+  </div>
+</section>
+
+<!-- ============ 3. RESULTATS ============ -->
+<section class="screen" id="scr-resultats">
+  <div class="inner pad-for-bar">
+
+    <div class="ready-card">
+      <div class="rc-top">
+        <div class="rc-check"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div>
+          <h2>Votre dossier est prêt</h2>
+          <div class="rc-sub">Liste de documents, lettres et lien officiel réunis</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="downloadDossier()">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Télécharger tout mon dossier (PDF)
+      </button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" id="tab-docs" onclick="showPane('docs')">Documents</button>
+      <button class="tab" id="tab-lettres" onclick="showPane('lettres')">Lettres</button>
+      <button class="tab" id="tab-depot" onclick="showPane('depot')">Déposer</button>
+    </div>
+
+    <!-- Onglet Documents -->
+    <div class="pane on" id="pane-docs">
+      <div class="progress-note">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span id="docCount">0 document rassemblé</span>
+      </div>
+      <div id="docList"></div>
+    </div>
+
+    <!-- Onglet Lettres -->
+    <div class="pane" id="pane-lettres">
+      <div id="lettersContainer"></div>
+    </div>
+
+    <!-- Onglet Deposer -->
+    <div class="pane" id="pane-depot">
+
+      <a class="linkrow" href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/visiter-canada/demande-visa-visiteur.html" target="_blank" rel="noopener">
+        <div class="li-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></div>
+        <div><b>Déposer ma demande · canada.ca</b><span>Le seul site officiel du gouvernement du Canada</span></div>
+      </a>
+      <a class="linkrow secondary" href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/demande/compte.html" target="_blank" rel="noopener">
+        <div class="li-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><b>Mon compte sécurisé IRCC</b><span>Pour créer le compte et suivre le dossier</span></div>
+      </a>
+
+      <div class="card" style="margin-top:14px" id="vacCard"></div>
+
+      <h3 style="margin-top:20px">Les étapes sur le site du gouvernement</h3>
+
+      <details class="step"><summary><span class="n">1</span>Créer votre compte sécurisé</summary>
+        <div class="step-body"><p>Sur canada.ca, créez un compte avec la <strong>CléGC</strong>. Notez précieusement identifiant, mot de passe et réponses de sécurité : sans eux, impossible de suivre le dossier ensuite.</p></div>
+      </details>
+      <details class="step"><summary><span class="n">2</span>Le questionnaire « Venir au Canada »</summary>
+        <div class="step-body"><p>Répondez que vous venez <strong>« Visiter »</strong> pour un séjour de <strong>moins de six mois</strong>. Le site vous donne un code de référence personnel : notez-le pour le relier à votre compte.</p></div>
+      </details>
+      <details class="step"><summary><span class="n">3</span>Remplir le formulaire IMM 5257</summary>
+        <div class="step-body"><p>Écrivez le nom exactement comme sur le passeport et ne laissez aucune case vide (écrivez « Sans objet » si une question ne s'applique pas). Lisez d'abord l'encadré ci-dessous : ce formulaire ne s'ouvre pas comme un PDF normal.</p></div>
+      </details>
+
+      <div class="alert">
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Le PDF qui affiche « Veuillez patienter... »</h3>
+        <p>Le formulaire IMM 5257 est un PDF spécial. Sur un téléphone ou dans le navigateur, il affiche seulement « <em>Please wait... / Veuillez patienter...</em> ». <strong>Le fichier n'est pas cassé.</strong> Voici comment l'ouvrir :</p>
+        <ol>
+          <li>Utilisez un <strong>ordinateur</strong> (cybercafé possible : déconnectez-vous bien à la fin).</li>
+          <li>Installez le logiciel gratuit <strong>Adobe Acrobat Reader</strong>.</li>
+          <li><strong>Enregistrez d'abord le fichier</strong> sur l'ordinateur (clic droit, « Enregistrer le lien sous... »).</li>
+          <li>Ouvrez le fichier enregistré <strong>avec Acrobat Reader</strong>, jamais dans le navigateur.</li>
+          <li>Une fois rempli, cliquez sur <strong>« Valider »</strong> : une page de codes-barres s'ajoute, signe que le formulaire est prêt.</li>
+        </ol>
+      </div>
+
+      <details class="step"><summary><span class="n">4</span>Téléverser vos documents</summary>
+        <div class="step-body"><p>Scannez chaque document bien à plat, net et lisible. Regroupez les pages d'un même document dans un seul fichier PDF, taille maximale d'environ 4 Mo par fichier.</p></div>
+      </details>
+      <details class="step"><summary><span class="n">5</span>Payer les frais officiels</summary>
+        <div class="step-body"><p><strong>100 $CAN</strong> pour le visa et <strong>85 $CAN</strong> pour les biométries, payables en ligne uniquement sur canada.ca. Gardez le reçu. Personne ne doit vous demander de payer ces frais à sa place.</p></div>
+      </details>
+      <details class="step"><summary><span class="n">6</span>Donner vos biométries</summary>
+        <div class="step-body"><p>La lettre d'instructions pour les biométries n'arrive pas tout de suite : IRCC l'envoie dans votre compte en ligne <strong>dans les jours qui suivent le dépôt</strong> (souvent 1 à 3 jours ouvrables). Surveillez votre compte et votre courriel.</p>
+        <p>Une fois la lettre reçue, prenez rendez-vous au centre de réception des demandes de visa (CRDV) et présentez-vous avec la lettre et votre passeport. Vous disposez de <strong>30 jours</strong> à partir de la lettre pour donner vos biométries.</p></div>
+      </details>
+
+      <div class="scam">
+        <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Reconnaître une arnaque</h3>
+        <p>Le vrai site se termine toujours par <strong>canada.ca</strong>. IRCC ne contacte jamais par WhatsApp, ne vend ni rendez-vous ni « place de loterie », et n'accepte aucun paiement par transfert d'argent à un particulier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>FA IMMIGRATION INC.</b> · Me Farrah Auguste, avocate<br>
+  Information générale et modèles de documents : ne constitue pas un avis juridique et ne garantit aucune décision d'IRCC.<br>
+  <span style="opacity:.7">Maquette de démonstration</span>
+</footer>
+
+<!-- Barre fixe : telechargement -->
+<div class="dlbar" id="dlbar">
+  <button class="btn btn-primary" onclick="downloadDossier()">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+    Télécharger mon dossier (PDF)
+  </button>
+</div>
+
+<!-- Version imprimable -->
+<div class="print-only" id="printArea"></div>
+
+</div>
+
+<script>
+/* Etat en memoire uniquement : rien n'est enregistre ni transmis. */
+const state = { answers:{}, qIndex:0, checkedDocs:{} };
+
+const QUESTIONS = [
+  { id:'motif', title:"Quel est le motif principal du voyage ?",
+    help:"IRCC demande toujours le but du séjour. Choisissez le motif principal et restez cohérent dans tout le dossier : la même raison doit apparaître dans le formulaire, la lettre d'explication et les preuves.",
+    options:[
+      {v:'famille', t:"Visite de famille ou d'amis"},
+      {v:'tourisme', t:"Tourisme, découverte du Canada"},
+      {v:'affaires', t:"Affaires, conférence, salon"},
+      {v:'evenement', t:"Événement familial (mariage, funérailles, naissance)"}]},
+  { id:'invitation', title:"Quelqu'un au Canada invite-t-il le visiteur ?",
+    help:"Une lettre d'invitation n'est pas obligatoire, mais elle renforce beaucoup le dossier quand on visite un proche. L'hôte devra joindre une preuve de son statut au Canada (citoyen, résident permanent, travailleur ou étudiant en règle).",
+    options:[
+      {v:'oui_famille', t:"Oui, un membre de la famille"},
+      {v:'oui_ami', t:"Oui, un ami ou une connaissance"},
+      {v:'non', t:"Non, personne ne l'invite"}]},
+  { id:'travail', title:"Quelle est la situation professionnelle du visiteur ?",
+    help:"IRCC veut voir que le visiteur a de bonnes raisons de rentrer dans son pays : un emploi, une activité, des études. Les documents demandés changent selon la situation.",
+    options:[
+      {v:'salarie', t:"Salarié (employé d'une entreprise)"},
+      {v:'independant', t:"Indépendant, commerçant, entrepreneur"},
+      {v:'etudiant', t:"Étudiant"},
+      {v:'retraite', t:"Retraité"},
+      {v:'sans_emploi', t:"Sans emploi actuellement"}]},
+  { id:'finance', title:"Qui paiera le voyage et le séjour ?",
+    help:"Il faut prouver que le séjour est financé : soit par le visiteur (relevés bancaires), soit par l'hôte ou un proche (attestation de prise en charge avec ses propres preuves financières). Les deux sont acceptés, il faut juste le prouver clairement.",
+    options:[
+      {v:'moi', t:"Le visiteur lui-même"},
+      {v:'hote', t:"L'hôte au Canada"},
+      {v:'tiers', t:"Un proche ou un employeur (garant)"}]},
+  { id:'voyages', title:"Le visiteur a-t-il déjà voyagé à l'étranger ?",
+    help:"Les anciens visas (Schengen, États-Unis, Royaume-Uni...) et les retours dans les délais rassurent IRCC : ils montrent que le visiteur respecte les règles. S'il en a, il faut les mettre en valeur.",
+    options:[
+      {v:'visas', t:"Oui, avec des visas (Schengen, USA, UK...)"},
+      {v:'region', t:"Oui, mais dans la région seulement"},
+      {v:'jamais', t:"Non, ce serait son premier voyage"}]},
+  { id:'pays', title:"Dans quel pays le visiteur réside-t-il ?",
+    help:"Le dépôt se fait en ligne pour tout le monde, mais le centre où donner les empreintes (biométries) dépend du pays de résidence.",
+    select:true,
+    options:[
+      {v:'', t:"Choisir le pays..."},
+      {v:'benin', t:"Bénin"},{v:'burkina', t:"Burkina Faso"},{v:'cameroun', t:"Cameroun"},
+      {v:'congo_rdc', t:"Congo (RDC)"},{v:'cote_ivoire', t:"Côte d'Ivoire"},{v:'gabon', t:"Gabon"},
+      {v:'guinee', t:"Guinée"},{v:'mali', t:"Mali"},{v:'maroc', t:"Maroc"},{v:'niger', t:"Niger"},
+      {v:'senegal', t:"Sénégal"},{v:'togo', t:"Togo"},{v:'autre', t:"Autre pays"}]}
+];
+
+const VAC = { benin:"Cotonou (Bénin)", burkina:"Ouagadougou (Burkina Faso)", cameroun:"Yaoundé (Cameroun)",
+  congo_rdc:"Kinshasa (RDC)", cote_ivoire:"Abidjan (Côte d'Ivoire)", gabon:"Libreville (Gabon)",
+  guinee:"Conakry (Guinée)", mali:"Bamako (Mali)", maroc:"Rabat (Maroc)", niger:"Niamey (Niger)",
+  senegal:"Dakar (Sénégal)", togo:"Lomé (Togo)", autre:null };
+
+const LABELS = {};
+QUESTIONS.forEach(q=>q.options.forEach(o=>{ if(o.v) LABELS[q.id+':'+o.v]=o.t; }));
+
+/* ---------- Navigation ---------- */
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scr-'+name).classList.add('active');
+  window.scrollTo({top:0});
+  document.getElementById('dlbar').classList.toggle('visible', name==='resultats');
+  const ts = document.getElementById('topStep');
+  if(name==='questions'){ ts.hidden=false; ts.textContent='Étape 1 · Questions'; renderQuestion(); }
+  else if(name==='resultats'){ ts.hidden=false; ts.textContent='Étape 2 · Votre dossier'; renderResults(); }
+  else { ts.hidden=true; }
+}
+
+/* ---------- Questionnaire ---------- */
+function renderQuestion(){
+  const q = QUESTIONS[state.qIndex];
+  document.getElementById('qbarFill').style.width = ((state.qIndex)/QUESTIONS.length*100)+'%';
+  document.getElementById('qCount').textContent = 'Question '+(state.qIndex+1)+' sur '+QUESTIONS.length;
+  let optsHtml;
+  if(q.select){
+    optsHtml = '<select class="opt" onchange="pickSelect(\''+q.id+'\',this.value)">'+
+      q.options.map(o=>'<option value="'+o.v+'" '+(state.answers[q.id]===o.v?'selected':'')+'>'+o.t+'</option>').join('')+
+      '</select>';
+  } else {
+    optsHtml = '<div class="opts">'+q.options.map(o=>
+      '<button class="opt '+(state.answers[q.id]===o.v?'sel':'')+'" onclick="pick(\''+q.id+'\',\''+o.v+'\')">'+
+      '<span class="ring"></span>'+o.t+'</button>').join('')+'</div>';
+  }
+  const last = state.qIndex===QUESTIONS.length-1;
+  document.getElementById('qContainer').innerHTML =
+    '<div class="qtitle">'+q.title+'</div>'+ optsHtml +
+    '<details class="whybox"><summary><svg class="ic-sm ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Pourquoi cette question ?</summary><p>'+q.help+'</p></details>'+
+    '<div class="qnav">'+
+      (state.qIndex>0?'<button class="btn btn-outline" onclick="prevQ()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></button>':'')+
+      '<button class="btn btn-primary" id="qNext" onclick="nextQ()" '+(state.answers[q.id]?'':'disabled style="opacity:.4"')+'>'+
+      (last?'Voir mon dossier':'Continuer')+'</button></div>';
+}
+function pick(id,v){
+  state.answers[id]=v;
+  if(state.qIndex<QUESTIONS.length-1){ setTimeout(()=>{ state.qIndex++; renderQuestion(); },220); renderQuestion(); }
+  else renderQuestion();
+}
+function pickSelect(id,v){ if(!v) return; state.answers[id]=v; renderQuestion(); }
+function prevQ(){ state.qIndex=Math.max(0,state.qIndex-1); renderQuestion(); }
+function nextQ(){
+  const q=QUESTIONS[state.qIndex];
+  if(!state.answers[q.id]) return;
+  if(state.qIndex===QUESTIONS.length-1){ state.checkedDocs={}; go('resultats'); }
+  else { state.qIndex++; renderQuestion(); }
+}
+
+/* ---------- Generation checklist ---------- */
+function buildDocs(){
+  const a=state.answers, groups=[];
+  groups.push({title:'Toujours requis', docs:[
+    {t:'Passeport valide', s:'Valide au moins 6 mois après la date de retour, avec 2 pages vierges'},
+    {t:'Photo aux normes IRCC', s:'Fond clair, récente (moins de 6 mois), 35 mm × 45 mm'},
+    {t:'Relevés bancaires des 6 derniers mois', s:'Mouvements réguliers, sans gros dépôt soudain'},
+    {t:'Attestation de solde bancaire', s:'Délivrée par la banque, datée de moins d\u2019un mois'},
+    {t:'Preuves d\u2019attaches au pays', s:'Acte de mariage, actes de naissance des enfants, titre de propriété ou bail'},
+    {t:'Itinéraire de voyage prévu', s:'Dates aller-retour envisagées : ne pas acheter les billets avant la décision'}]});
+  const pro=[];
+  if(a.travail==='salarie') pro.push(
+    {t:'Attestation de travail', s:'Sur papier à en-tête : poste, ancienneté, salaire'},
+    {t:'Autorisation de congé', s:'Signée par l\u2019employeur, couvrant les dates du voyage'},
+    {t:'3 derniers bulletins de salaire', s:'Cohérents avec les relevés bancaires'});
+  if(a.travail==='independant') pro.push(
+    {t:'Registre de commerce (RCCM) ou équivalent', s:'Preuve que l\u2019activité est enregistrée'},
+    {t:'Relevés du compte professionnel', s:'6 derniers mois si distinct du compte personnel'},
+    {t:'Attestations fiscales ou patentes', s:'Preuve que l\u2019activité est active et déclarée'});
+  if(a.travail==='etudiant') pro.push(
+    {t:'Attestation de scolarité ou carte d\u2019étudiant', s:'Année en cours'},
+    {t:'Autorisation d\u2019absence de l\u2019établissement', s:'Si le voyage a lieu pendant les cours'});
+  if(a.travail==='retraite') pro.push(
+    {t:'Preuve de pension de retraite', s:'Attestation ou relevés de versement'});
+  if(a.travail==='sans_emploi') pro.push(
+    {t:'Explication de la situation dans la lettre', s:'Expliquer honnêtement la situation et les attaches (famille, biens)'});
+  if(pro.length) groups.push({title:'Situation professionnelle', docs:pro});
+  const inv=[];
+  if(a.invitation && a.invitation!=='non') inv.push(
+    {t:'Lettre d\u2019invitation signée par l\u2019hôte', s:'Modèle fourni dans l\u2019onglet Lettres : l\u2019hôte la complète et la signe'},
+    {t:'Preuve du statut de l\u2019hôte au Canada', s:'Passeport canadien, carte de résident permanent ou permis'},
+    {t:'Preuve de résidence de l\u2019hôte', s:'Facture ou bail à son adresse au Canada'});
+  if(a.invitation==='oui_famille') inv.push(
+    {t:'Preuve du lien de parenté', s:'Actes de naissance montrant le lien familial'});
+  if(inv.length) groups.push({title:'Invitation et hôte au Canada', docs:inv});
+  const fin=[];
+  if(a.finance==='hote'||a.finance==='tiers') fin.push(
+    {t:'Attestation de prise en charge', s:'Le garant déclare payer le voyage et le séjour'},
+    {t:'Preuves financières du garant', s:'Relevés bancaires ou avis d\u2019imposition du garant'});
+  if(fin.length) groups.push({title:'Financement du voyage', docs:fin});
+  const motif=[];
+  if(a.motif==='affaires') motif.push(
+    {t:'Lettre de mission de votre entreprise', s:'Objet du déplacement, qui paie quoi'},
+    {t:'Invitation de l\u2019entreprise ou de l\u2019événement au Canada', s:'Conférence, salon, partenaire d\u2019affaires'});
+  if(a.motif==='evenement') motif.push(
+    {t:'Preuve de l\u2019événement', s:'Faire-part de mariage, acte de décès ou document officiel de l\u2019événement'});
+  if(a.motif==='tourisme') motif.push(
+    {t:'Ébauche de programme de visite', s:'Villes, hébergements envisagés (réservations annulables)'});
+  if(a.voyages==='visas') motif.push(
+    {t:'Copies des anciens visas et cachets', s:'Pages du passeport avec visas Schengen, USA, UK... : un vrai atout'});
+  if(motif.length) groups.push({title:'Motif du voyage', docs:motif});
+  return groups;
+}
+
+/* ---------- Resultats ---------- */
+function renderResults(){
+  const a=state.answers;
+  document.getElementById('chips').innerHTML =
+    ['motif','travail','finance','pays'].filter(k=>a[k]).map(k=>'<span class="chip">'+LABELS[k+':'+a[k]]+'</span>').join('')+
+    '<button class="edit-link" onclick="state.qIndex=0;go(\'questions\')">Modifier mes réponses</button>';
+  renderDocs(); renderLetters(); renderVac();
+}
+function showPane(name){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('pane-'+name).classList.add('on');
+  document.getElementById('tab-'+name).classList.add('on');
+}
+function renderDocs(){
+  const groups=buildDocs(); let total=0;
+  document.getElementById('docList').innerHTML = groups.map((g,gi)=>
+    '<div class="card"><div class="group-label">'+g.title+'</div>'+
+    g.docs.map((d,di)=>{ const id='d'+gi+'_'+di; total++;
+      return '<div class="doc"><input type="checkbox" id="'+id+'" '+(state.checkedDocs[id]?'checked':'')+
+        ' onchange="state.checkedDocs[\''+id+'\']=this.checked;updateCount()">'+
+        '<label for="'+id+'">'+d.t+'<small>'+d.s+'</small></label></div>'; }).join('')+
+    '</div>').join('');
+  window._docTotal=total; updateCount();
+}
+function updateCount(){
+  const n=Object.values(state.checkedDocs).filter(Boolean).length;
+  const el=document.getElementById('docCount');
+  if(el) el.textContent = n+' / '+(window._docTotal||0)+' documents rassemblés';
+}
+
+/* ---------- Lettres ---------- */
+function letterInvitation(){
+  const a=state.answers;
+  const lien = a.invitation==='oui_famille' ? "[LIEN DE PARENTÉ : frère, tante, cousin...]" : "[LIEN : ami, connaissance...]";
+  return "[VILLE AU CANADA], le [DATE]\n\nObjet : Lettre d'invitation - Demande de visa de résident temporaire (visiteur)\n\nÀ l'agent des visas,\n\nJe soussigné(e) [PRÉNOM ET NOM DE L'HÔTE], [citoyen(ne) canadien(ne) / résident(e) permanent(e) / titulaire d'un permis valide], né(e) le [DATE DE NAISSANCE], demeurant au [ADRESSE COMPLÈTE AU CANADA], joignable au [TÉLÉPHONE] et à [COURRIEL], invite par la présente :\n\n[PRÉNOM ET NOM DU VISITEUR], né(e) le [DATE DE NAISSANCE], résidant à [VILLE, PAYS], qui est mon/ma "+lien+", à me rendre visite au Canada du [DATE D'ARRIVÉE PRÉVUE] au [DATE DE DÉPART PRÉVUE].\n\nPendant ce séjour, [PRÉNOM DU VISITEUR] sera hébergé(e) [à mon domicile, à l'adresse ci-dessus / à l'adresse suivante : ...]. [Si applicable : Je prendrai en charge les frais de son séjour au Canada (hébergement, nourriture, déplacements).]\n\n[PRÉNOM DU VISITEUR] retournera dans son pays de résidence avant l'expiration de son statut de visiteur, comme l'exige la réglementation canadienne.\n\nJe joins la preuve de mon statut au Canada ainsi qu'une preuve de ma résidence.\n\nVeuillez agréer mes salutations distinguées.\n\n[SIGNATURE DE L'HÔTE]\n[PRÉNOM ET NOM DE L'HÔTE]";
+}
+function letterExplication(){
+  const a=state.answers;
+  const motifTxt={famille:"rendre visite à un proche établi au Canada",tourisme:"découvrir le Canada dans un but touristique",affaires:"participer à un déplacement professionnel",evenement:"assister à un événement familial important"}[a.motif]||"[MOTIF DU VOYAGE]";
+  const finTxt={moi:"Je financerai moi-même ce voyage, comme le montrent mes relevés bancaires joints.",hote:"Mon hôte au Canada prendra en charge les frais du séjour, comme le confirme son attestation de prise en charge jointe.",tiers:"[NOM DU GARANT], mon/ma [LIEN], prendra en charge les frais du voyage, comme le confirme l'attestation de prise en charge jointe."}[a.finance]||"";
+  const voyTxt=a.voyages==='visas'?"J'ai déjà voyagé à l'étranger et j'ai toujours respecté les conditions de mes visas, comme en témoignent les copies jointes de mes visas antérieurs.":(a.voyages==='jamais'?"Il s'agirait de mon premier grand voyage, que je prépare avec sérieux, comme le montre le présent dossier.":"");
+  return "[VILLE, PAYS], le [DATE]\n\nObjet : Lettre d'explication - Demande de visa de visiteur\n\nÀ l'agent des visas,\n\nJe soussigné(e) [PRÉNOM ET NOM], né(e) le [DATE DE NAISSANCE], résidant à [ADRESSE COMPLÈTE], souhaite me rendre au Canada du [DATE D'ARRIVÉE] au [DATE DE DÉPART] afin de "+motifTxt+".\n\n[DÉCRIRE ICI EN 2-3 PHRASES LE PROJET PRÉCIS : qui vous visitez ou ce que vous ferez, où vous logerez.]\n\n"+finTxt+"\n\nMa situation dans mon pays : [DÉCRIRE : votre emploi ou activité, votre famille sur place (conjoint, enfants), vos biens]. Ces attaches solides m'engagent à revenir dans mon pays à la fin du séjour autorisé.\n\n"+(voyTxt?voyTxt+"\n\n":"")+"Je m'engage à respecter toutes les conditions de mon statut de visiteur et à quitter le Canada avant l'expiration de la période autorisée.\n\nVeuillez agréer mes salutations respectueuses.\n\n[SIGNATURE]\n[PRÉNOM ET NOM]";
+}
+function renderLetters(){
+  const a=state.answers; let html='';
+  if(a.invitation && a.invitation!=='non'){
+    html+=letterBlock("Lettre d'invitation","À envoyer à votre hôte au Canada : il la complète, la signe et vous la renvoie avec ses preuves.",letterInvitation(),'inv');
+  }
+  html+=letterBlock("Lettre d'explication du voyage","À compléter par le visiteur : elle présente le projet, le financement et les attaches au pays.",letterExplication(),'exp');
+  document.getElementById('lettersContainer').innerHTML=html;
+}
+function letterBlock(title,sub,text,key){
+  const pretty=text.replace(/\[([^\]]+)\]/g,'<b>[$1]</b>');
+  return '<div class="card letter-card"><h3>'+title+'</h3><p class="desc">'+sub+'</p>'+
+    '<div class="letter">'+pretty+'</div>'+
+    '<button class="btn btn-outline" style="margin-top:12px" onclick="copyLetter(\''+key+'\')">'+
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>'+
+    'Copier le modèle</button>'+
+    '<div class="copy-ok" id="ok-'+key+'"><svg class="ic-sm ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Modèle copié, collez-le dans Word ou vos notes.</div></div>';
+}
+function copyLetter(key){
+  const raw=key==='inv'?letterInvitation():letterExplication();
+  const done=()=>{const ok=document.getElementById('ok-'+key);ok.style.display='flex';setTimeout(()=>ok.style.display='none',3500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(raw).then(done).catch(()=>fallbackCopy(raw,done));}
+  else fallbackCopy(raw,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ---------- Biometries ---------- */
+function renderVac(){
+  const city=VAC[state.answers.pays];
+  document.getElementById('vacCard').innerHTML =
+    '<h3>Vos biométries (empreintes et photo)</h3>'+
+    (city
+      ? '<p style="font-size:14px;margin-top:8px">Selon votre pays, le centre de réception des demandes de visa (CRDV) se trouve généralement à : <strong>'+city+'</strong>.</p><p style="font-size:12.5px;color:var(--muted);margin-top:8px">La lettre d\u2019instructions pour les biométries arrive dans votre compte en ligne dans les jours qui suivent le dépôt. Vérifiez l\u2019adresse exacte et les horaires du centre sur la page officielle des CRDV de canada.ca avant de vous déplacer.</p>'
+      : '<p style="font-size:14px;margin-top:8px">Dans les jours qui suivent le dépôt en ligne, IRCC enverra dans votre compte une lettre d\u2019instructions pour les biométries. Trouvez ensuite le CRDV le plus proche sur la page officielle des CRDV de canada.ca.</p>');
+}
+
+/* ---------- Telechargement ---------- */
+function downloadDossier(){
+  const a=state.answers, groups=buildDocs(), city=VAC[a.pays];
+  let html='<div class="p-band"><svg style="width:38px;height:32px" viewBox="0 0 140 110"><path d="M24 102 V46 Q24 16 54 16" fill="none" stroke="#0794A6" stroke-width="17"/><path d="M24 58 H52" stroke="#0794A6" stroke-width="15"/><path d="M66 102 V44 Q66 16 92 16 Q118 16 118 44 V102" fill="none" stroke="#2B2B2B" stroke-width="17"/><path d="M66 64 H118" stroke="#2B2B2B" stroke-width="13"/></svg><div><strong>FA IMMIGRATION INC.</strong> · Me Farrah Auguste, avocate<br><span style="font-size:11px">Dossier de préparation - Visa visiteur · '+new Date().toLocaleDateString('fr-CA')+'</span></div></div>';
+  html+='<h1>Votre dossier de préparation</h1>';
+  html+='<p style="font-size:11.5px;margin-top:4px">Profil : '+['motif','travail','finance','pays'].filter(k=>a[k]).map(k=>LABELS[k+':'+a[k]]).join(' · ')+'</p>';
+  html+='<h2>1. Documents à rassembler</h2>';
+  groups.forEach(g=>{
+    html+='<p style="font-weight:700;margin-top:8px;font-size:12px">'+g.title+'</p><ul>';
+    g.docs.forEach(d=>{html+='<li>☐ <strong>'+d.t+'</strong> : '+d.s+'</li>';});
+    html+='</ul>';
+  });
+  html+='<h2>2. Modèles de lettres</h2>';
+  if(a.invitation && a.invitation!=='non'){
+    html+='<p style="font-weight:700;margin-top:6px;font-size:12px">Lettre d\'invitation (à faire compléter par l\'hôte au Canada)</p><div class="p-letter">'+letterInvitation()+'</div>';
+  }
+  html+='<p style="font-weight:700;margin-top:8px;font-size:12px">Lettre d\'explication du voyage (à compléter par le visiteur)</p><div class="p-letter">'+letterExplication()+'</div>';
+  html+='<h2>3. Où et comment déposer</h2><ul>'+
+    '<li><strong>Site officiel (le seul)</strong> : canada.ca → Immigration et citoyenneté → Visiter le Canada → Demande de visa de visiteur</li>'+
+    '<li><strong>Frais officiels</strong> : 100 $CAN (visa) + 85 $CAN (biométries), en ligne sur canada.ca uniquement</li>'+
+    '<li><strong>Biométries</strong> : la lettre d\'instructions arrive dans votre compte en ligne dans les jours qui suivent le dépôt (souvent 1 à 3 jours ouvrables). Vous avez ensuite 30 jours pour les donner au '+(city?'CRDV, généralement situé à '+city+' (adresse exacte à vérifier sur canada.ca)':'CRDV le plus proche (liste officielle sur canada.ca)')+'</li>'+
+    '<li><strong>Formulaire IMM 5257</strong> : à ouvrir sur un ordinateur avec Adobe Acrobat Reader (pas dans le navigateur). S\'il affiche « Veuillez patienter... », enregistrez-le d\'abord puis ouvrez-le avec Acrobat Reader.</li></ul>';
+  html+='<p class="p-note">Ce document fournit de l\'information générale et des modèles. Il ne constitue pas un avis juridique et ne garantit aucune décision d\'IRCC. © FA Immigration Inc.</p>';
+  document.getElementById('printArea').innerHTML=html;
+  window.print();
+}
+</script>
+</body>
+</html>
